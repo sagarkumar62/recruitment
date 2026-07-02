@@ -1,5 +1,7 @@
 # Redrob AI Recruiter - Candidate Discovery & Ranking System
 
+[![Deploy to Render](https://render.com/images/deploy-to-render.button.svg)](https://render.com/deploy?repo=https://github.com/sagarkumar62/recruitment)
+
 Redrob AI Recruiter is an intelligent, high-performance candidate search and ranking platform. It replaces rigid keyword matching with semantic title understanding, quantitative skill analysis, and multi-dimensional engagement signal scoring. 
 
 The system is designed to rank candidates the way a great recruiter would, resolving talent Discovery across a dataset of **100,000 profiles** in sub-second times.

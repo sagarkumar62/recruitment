@@ -8,7 +8,11 @@ app = Flask(__name__, static_folder="../frontend", static_url_path="")
 DATA_PATH = r"C:\Users\hp\Downloads\[PUB] India_runs_data_and_ai_challenge\[PUB] India_runs_data_and_ai_challenge\India_runs_data_and_ai_challenge\candidates.jsonl"
 JOBS_FILE = os.path.join(os.path.dirname(__file__), "jobs.json")
 
-print("Initializing AI Recruiter Engine...")
+# Fallback to local subset JSONL if main path is not present (useful for Render deployment)
+if not os.path.exists(DATA_PATH):
+    DATA_PATH = os.path.join(os.path.dirname(__file__), "candidates_subset.jsonl")
+
+print(f"Initializing AI Recruiter Engine with data: {DATA_PATH}")
 engine = build_engine(DATA_PATH)
 engine.build_index()
 

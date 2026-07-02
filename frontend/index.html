@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redrob AI Recruiter - Intelligent Candidate Discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body class="dark-theme">
+  <div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <span class="logo-icon">▲</span>
+          <span class="logo-text">redrob<span class="highlight">.ai</span></span>
+        </div>
+        <p class="brand-sub">Recruiter Intelligence</p>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <button id="nav-dashboard" class="nav-item active">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Dashboard & Jobs</span>
+        </button>
+        <button id="nav-ranker" class="nav-item" disabled>
+          <span class="nav-icon">🎯</span>
+          <span class="nav-label">Candidate Ranker</span>
+        </button>
+      </nav>
+      
+      <div class="sidebar-stats-card">
+        <div class="stat-row">
+          <span class="stat-lbl">Index Size:</span>
+          <span id="stat-cand-count" class="stat-val">100,000</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-lbl">Active Roles:</span>
+          <span id="stat-active-roles" class="stat-val">3</span>
+        </div>
+        <div class="stat-progress-bar">
+          <div class="stat-progress-fill" style="width: 100%"></div>
+        </div>
+        <p class="stat-desc">System indexed and ready</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      
+      <!-- Top Navigation Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <h1 id="page-title">Hiring Dashboard</h1>
+          <p id="page-subtitle" class="text-secondary">Select an open position or define a custom search to begin discovery.</p>
+        </div>
+        <div class="header-right">
+          <button id="btn-new-job" class="btn btn-primary">
+            <span class="btn-icon">+</span> Create Job Role
+          </button>
+        </div>
+      </header>
+
+      <!-- Tab Content Area -->
+      <div class="app-content">
+
+        <!-- 1. DASHBOARD TAB -->
+        <section id="tab-content-dashboard" class="tab-pane active">
+          <div class="section-title-row">
+            <h2>Active Job Positions</h2>
+            <span class="role-badge">Automated Sourcing Enabled</span>
+          </div>
+          
+          <div id="job-grid" class="job-grid">
+            <!-- Jobs will be populated here by JavaScript -->
+            <div class="job-card-skeleton"></div>
+            <div class="job-card-skeleton"></div>
+            <div class="job-card-skeleton"></div>
+          </div>
+        </section>
+
+        <!-- 2. CANDIDATE RANKER TAB -->
+        <section id="tab-content-ranker" class="tab-pane">
+          
+          <div class="ranker-layout">
+            
+            <!-- Left Panel: Job Specs & Weight Config -->
+            <div class="ranker-left-panel">
+              <div class="glass-card spec-card">
+                <div class="card-header">
+                  <h3 id="ranker-job-title">Job Title</h3>
+                  <button id="btn-change-job" class="btn-text">← Change Role</button>
+                </div>
+                
+                <div class="spec-details">
+                  <div class="spec-item">
+                    <span class="spec-lbl">Experience:</span>
+                    <span id="ranker-job-exp" class="spec-val">5+ Years</span>
+                  </div>
+                  <div class="spec-item">
+                    <span class="spec-lbl">Location:</span>
+                    <span id="ranker-job-loc" class="spec-val">Remote (India)</span>
+                  </div>
+                  <div class="spec-item">
+                    <span class="spec-lbl">Salary Cap:</span>
+                    <span id="ranker-job-salary" class="spec-val">35 LPA</span>
+                  </div>
+                </div>
+                
+                <div class="spec-tags-section">
+                  <h4>Required Skills</h4>
+                  <div id="ranker-job-req-skills" class="tag-group"></div>
+                </div>
+                
+                <div class="spec-tags-section">
+                  <h4>Preferred Skills</h4>
+                  <div id="ranker-job-pref-skills" class="tag-group"></div>
+                </div>
+              </div>
+
+              <!-- Weight Adjustments -->
+              <div class="glass-card weights-card">
+                <h3>Ranking Strategy Weights</h3>
+                <p class="section-desc">Fine-tune the ranking algorithm based on what matters most for this search.</p>
+                
+                <div class="weights-sliders">
+                  <div class="slider-group">
+                    <div class="slider-label-row">
+                      <span class="slider-lbl">Role Relevance</span>
+                      <span id="lbl-weight-role" class="slider-val">40%</span>
+                    </div>
+                    <input type="range" id="slider-weight-role" min="0" max="100" value="40" class="slider-input">
+                    <span class="slider-desc">Matches job titles and summaries</span>
+                  </div>
+                  
+                  <div class="slider-group">
+                    <div class="slider-label-row">
+                      <span class="slider-lbl">Skills Match</span>
+                      <span id="lbl-weight-skills" class="slider-val">30%</span>
+                    </div>
+                    <input type="range" id="slider-weight-skills" min="0" max="100" value="30" class="slider-input">
+                    <span class="slider-desc">Weights by skill levels and endorsements</span>
+                  </div>
+                  
+                  <div class="slider-group">
+                    <div class="slider-label-row">
+                      <span class="slider-lbl">Experience Fit</span>
+                      <span id="lbl-weight-experience" class="slider-val">15%</span>
+                    </div>
+                    <input type="range" id="slider-weight-experience" min="0" max="100" value="15" class="slider-input">
+                    <span class="slider-desc">Compares years of experience against target</span>
+                  </div>
+                  
+                  <div class="slider-group">
+                    <div class="slider-label-row">
+                      <span class="slider-lbl">Behavioral & Platform Activity</span>
+                      <span id="lbl-weight-behavioral" class="slider-val">15%</span>
+                    </div>
+                    <input type="range" id="slider-weight-behavioral" min="0" max="100" value="15" class="slider-input">
+                    <span class="slider-desc">Responsiveness, availability, and engagement</span>
+                  </div>
+                </div>
+                
+                <div class="weights-total-row">
+                  <span>Total Weight Allocation:</span>
+                  <span id="weights-total" class="total-ok">100%</span>
+                </div>
+                
+                <button id="btn-re-rank" class="btn btn-secondary w-full mt-4">
+                  Recalculate & Rank Shortlist
+                </button>
+              </div>
+            </div>
+            
+            <!-- Right Panel: Shortlist Candidate Results -->
+            <div class="ranker-right-panel">
+              <div class="ranker-results-header">
+                <h2>Discovery Shortlist <span id="results-count" class="badge">0 Results</span></h2>
+                <div class="results-filters">
+                  <label class="checkbox-container">
+                    <input type="checkbox" id="chk-open-to-work">
+                    <span class="checkmark"></span>
+                    Show Open to Work Only
+                  </label>
+                </div>
+              </div>
+              
+              <div id="candidates-list" class="candidates-list">
+                <!-- Candidates populated here -->
+                <div class="candidates-empty-state">
+                  <div class="empty-icon">🔍</div>
+                  <h3>Select a job and click Rank Candidates</h3>
+                  <p>Our ranking engine parses all 100,000 records to discover the absolute best matches.</p>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- CANDIDATE DETAIL DRAWER (SLIDE-OVER PANEL) -->
+  <div id="detail-drawer" class="detail-drawer">
+    <div class="drawer-overlay" onclick="closeDrawer()"></div>
+    <div class="drawer-content">
+      <div class="drawer-header">
+        <button class="btn-close-drawer" onclick="closeDrawer()">✕</button>
+        <div class="drawer-profile-summary">
+          <div class="drawer-avatar">
+            <span id="cand-avatar-initials">AB</span>
+          </div>
+          <div class="drawer-name-title">
+            <h2 id="cand-name">Candidate Name</h2>
+            <p id="cand-headline" class="text-secondary">Headline goes here</p>
+            <div class="drawer-meta-badges">
+              <span id="cand-location" class="meta-badge">📍 Toronto, Canada</span>
+              <span id="cand-exp-years" class="meta-badge">💼 6.9 Years Exp</span>
+            </div>
+          </div>
+        </div>
+        <div class="drawer-score-radial">
+          <div class="score-circle">
+            <svg viewBox="0 0 36 36" class="circular-chart">
+              <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <path id="score-circle-fill" class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            </svg>
+            <div class="percentage" id="cand-score-pct">0%</div>
+          </div>
+          <span class="score-lbl">Match Score</span>
+        </div>
+      </div>
+
+      <div class="drawer-tabs">
+        <button id="drawer-tab-eval" class="drawer-tab active" onclick="switchDrawerTab('eval')">AI Evaluation</button>
+        <button id="drawer-tab-history" class="drawer-tab" onclick="switchDrawerTab('history')">Career History</button>
+        <button id="drawer-tab-skills" class="drawer-tab" onclick="switchDrawerTab('skills')">Skills & Education</button>
+        <button id="drawer-tab-signals" class="drawer-tab" onclick="switchDrawerTab('signals')">Engagement Signals</button>
+      </div>
+
+      <div class="drawer-tab-content">
+        <!-- AI EVALUATION TAB -->
+        <div id="drawer-pane-eval" class="drawer-pane active">
+          <div class="eval-card justify-card">
+            <h4>💡 Match Justification</h4>
+            <p id="eval-justification">Justification content goes here...</p>
+          </div>
+          
+          <div id="eval-alerts-container" class="eval-card alerts-card">
+            <h4>⚠️ Risk Alerts & Mismatches</h4>
+            <ul id="eval-alerts-list">
+              <li>Expected salary exceeds budget.</li>
+            </ul>
+          </div>
+          
+          <div class="eval-card questions-card">
+            <h4>💬 Recommended Interview Questions</h4>
+            <ol id="eval-questions-list">
+              <li>Question 1</li>
+              <li>Question 2</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- CAREER HISTORY TAB -->
+        <div id="drawer-pane-history" class="drawer-pane">
+          <div class="timeline" id="cand-timeline">
+            <!-- Timeline populated here -->
+          </div>
+        </div>
+
+        <!-- SKILLS & EDUCATION TAB -->
+        <div id="drawer-pane-skills" class="drawer-pane">
+          <div class="skills-education-grid">
+            <div class="skills-column">
+              <h3>Technical Competencies</h3>
+              <p class="column-desc">Matching level relative to role requirements</p>
+              <div id="cand-skills-list" class="skills-bars-container">
+                <!-- Skill progress bars -->
+              </div>
+            </div>
+            
+            <div class="education-column">
+              <h3>Academic Background</h3>
+              <div id="cand-education-list" class="edu-cards-container">
+                <!-- Education details -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ENGAGEMENT SIGNALS TAB -->
+        <div id="drawer-pane-signals" class="drawer-pane">
+          <div class="signals-grid">
+            <div class="signal-card">
+              <span class="signal-icon">👋</span>
+              <div class="signal-info">
+                <span class="signal-lbl">Open To Work</span>
+                <span id="signal-open-to-work" class="signal-val">Yes</span>
+              </div>
+            </div>
+            <div class="signal-card">
+              <span class="signal-icon">💰</span>
+              <div class="signal-info">
+                <span class="signal-lbl">Expected Salary</span>
+                <span id="signal-expected-salary" class="signal-val">20-25 LPA</span>
+              </div>
+            </div>
+            <div class="signal-card">
+              <span class="signal-icon">📅</span>
+              <div class="signal-info">
+                <span class="signal-lbl">Notice Period</span>
+                <span id="signal-notice-period" class="signal-val">60 Days</span>
+              </div>
+            </div>
+            <div class="signal-card">
+              <span class="signal-icon">⚙️</span>
+              <div class="signal-info">
+                <span class="signal-lbl">Work Mode Pref</span>
+                <span id="signal-work-mode" class="signal-val">Remote</span>
+              </div>
+            </div>
+            <div class="signal-card">
+              <span class="signal-icon">⚡</span>
+              <div class="signal-info">
+                <span class="signal-lbl">Responsiveness</span>
+                <span id="signal-responsiveness" class="signal-val">High</span>
+              </div>
+            </div>
+            <div class="signal-card">
+              <span class="signal-icon">🔗</span>
+              <div class="signal-info">
+                <span class="signal-lbl">Social Connections</span>
+                <span id="signal-social" class="signal-val">LinkedIn Linked</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="signals-details-box mt-6">
+            <h3>Recruitment Predictors</h3>
+            <p>Score details compiled from historical redrob platform activities:</p>
+            <div class="score-breakdown-table mt-4">
+              <div class="breakdown-row">
+                <span>Profile Completeness:</span>
+                <span id="score-profile-completeness">85%</span>
+              </div>
+              <div class="breakdown-row">
+                <span>Recruiter Response Rate:</span>
+                <span id="score-response-rate">94%</span>
+              </div>
+              <div class="breakdown-row">
+                <span>Interview Completion Rate:</span>
+                <span id="score-interview-completion">100%</span>
+              </div>
+              <div class="breakdown-row">
+                <span>Github Activity Score:</span>
+                <span id="score-github">75 / 100</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATE NEW JOB DIALOG MODAL -->
+  <div id="new-job-modal" class="modal">
+    <div class="modal-overlay" onclick="closeNewJobModal()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Create Hiring Search Profile</h2>
+        <button onclick="closeNewJobModal()" class="btn-close-modal">✕</button>
+      </div>
+      <form id="new-job-form" onsubmit="submitNewJob(event)">
+        <div class="form-group">
+          <label for="job-title-input">Target Job Title *</label>
+          <input type="text" id="job-title-input" required placeholder="e.g. Senior Python Developer, Marketing Manager">
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="job-exp-input">Min Experience (Years) *</label>
+            <input type="number" id="job-exp-input" required min="0" max="30" value="3">
+          </div>
+          <div class="form-group">
+            <label for="job-salary-input">Salary Budget Max (LPA)</label>
+            <input type="number" id="job-salary-input" min="0" placeholder="e.g. 25">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="job-mode-input">Preferred Work Mode</label>
+            <select id="job-mode-input">
+              <option value="remote">Remote</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="onsite">On-Site</option>
+              <option value="flexible" selected>Flexible</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="job-loc-input">Location / Country</label>
+            <input type="text" id="job-loc-input" placeholder="e.g. India, Bangalore, Toronto">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="job-notice-input">Max Notice Period (Days)</label>
+            <input type="number" id="job-notice-input" min="0" max="180" placeholder="e.g. 60">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="job-req-skills-input">Required Skills (Comma separated) *</label>
+          <input type="text" id="job-req-skills-input" required placeholder="e.g. python, sql, git">
+          <span class="input-tip">Core skills the candidate MUST possess</span>
+        </div>
+
+        <div class="form-group">
+          <label for="job-pref-skills-input">Preferred Skills (Comma separated)</label>
+          <input type="text" id="job-pref-skills-input" placeholder="e.g. aws, docker, kubernetes">
+          <span class="input-tip">Nice-to-have skills that give candidates a boost</span>
+        </div>
+
+        <div class="form-group">
+          <label for="job-desc-input">Job Description Details</label>
+          <textarea id="job-desc-input" rows="4" placeholder="Describe the responsibilities, project scope, and team dynamic..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeNewJobModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Sourcing Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="candidates_subset.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>

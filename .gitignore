@@ -1,0 +1,19 @@
+# Caches and logs
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+.DS_Store
+
+# IDE configs
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Local data files (if any are copied inside project)
+backend/candidates.jsonl
+frontend/candidates_subset.json

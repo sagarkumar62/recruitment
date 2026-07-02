@@ -1,0 +1,65 @@
+[
+  {
+    "id": "job_001",
+    "title": "Senior Backend Engineer",
+    "required_skills": [
+      "python",
+      "sql",
+      "spark",
+      "airflow"
+    ],
+    "preferred_skills": [
+      "aws",
+      "kubernetes",
+      "ml",
+      "milvus"
+    ],
+    "min_experience": 5.0,
+    "max_salary": 35.0,
+    "max_notice_period": 60,
+    "work_mode": "remote",
+    "location": "India",
+    "description": "We are looking for a Senior Backend Engineer to build streaming data pipelines and support our machine learning deployment. Experience with Python, Apache Spark, Airflow, and database design is essential."
+  },
+  {
+    "id": "job_002",
+    "title": "Operations Manager",
+    "required_skills": [
+      "project management",
+      "marketing",
+      "excel"
+    ],
+    "preferred_skills": [
+      "react",
+      "gcp",
+      "photoshop"
+    ],
+    "min_experience": 8.0,
+    "max_salary": 15.0,
+    "max_notice_period": 90,
+    "work_mode": "hybrid",
+    "location": "Chennai",
+    "description": "Looking for an experienced Operations Manager to lead support and fulfillment teams. Must be comfortable managing KPIs, organizing training, and coordinating with product teams."
+  },
+  {
+    "id": "job_003",
+    "title": "Frontend Engineer",
+    "required_skills": [
+      "react",
+      "javascript",
+      "typescript"
+    ],
+    "preferred_skills": [
+      "redux",
+      "tailwind",
+      "graphql",
+      "node.js"
+    ],
+    "min_experience": 3.0,
+    "max_salary": 20.0,
+    "max_notice_period": 30,
+    "work_mode": "flexible",
+    "location": "Delhi",
+    "description": "Seeking a frontend developer to craft responsive web portals. Expert React skill is required, along with a deep eye for design aesthetics."
+  }
+]
